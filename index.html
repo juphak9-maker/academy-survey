@@ -304,8 +304,8 @@
   }
   .cart-items { display: flex; flex-wrap: wrap; gap: 6px; font-size: 19px; color: var(--green-dark); }
   .cart-items .empty { color: var(--muted); }
-  .cart { position: sticky; }
-  @media (max-width: 520px) { .cart { position: relative; bottom: auto; } }
+  /* 장바구니는 과정 목록 바로 아래에 고정 (화면을 따라다니지 않음) */
+  .cart { position: relative; bottom: auto; }
   .cart-msg {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
     background: #fff4f2; border-radius: 16px; color: var(--tomato); font-size: 22px;
@@ -333,6 +333,18 @@
   }
   /* PC(넓은 화면)에서만 조금 더 크게 */
   @media (min-width: 521px) { .page-label { font-size: 20px; padding: 6px 24px; } }
+  /* 필수 항목을 빠뜨렸을 때: 그 자리를 붉게 + 살짝 흔들기 */
+  .need {
+    border-radius: 16px;
+    box-shadow: 0 0 0 3px var(--tomato), 0 0 0 8px rgba(217,67,54,.15);
+    background-color: #fff4f2;
+    animation: needShake .45s ease, needBlink 1.2s ease .45s 2;
+  }
+  .sub-q.need, .options.need, .course-grid.need, .run-box.need { padding: 12px; }
+  input.need, textarea.need { border-color: var(--tomato) !important; background-color: #fff4f2 !important; }
+  @keyframes needShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+  @keyframes needBlink { 50% { box-shadow: 0 0 0 3px var(--tomato), 0 0 0 14px rgba(217,67,54,.05); } }
+
   footer { text-align: center; font-size: 20px; color: var(--muted); margin-top: 36px; }
 
   @media (max-width: 520px) {
@@ -340,6 +352,75 @@
     .btn { width: 100%; }
     .nav .btn { width: auto; flex: 1; padding: 12px 20px; }
     .btn-sub { padding: 12px 18px; }
+  }
+
+
+  /* =========================================================
+     넓은 PC 화면 (가로 1100px 이상): 화면을 더 넓게, 글씨를 더 크게
+     (글씨 크기는 기본 크기의 1.3배)
+     ========================================================= */
+  @media (min-width: 1100px) {
+    .wrap { max-width: 1400px; padding: 40px 36px; }
+    .hero { padding: 48px 40px 40px; }
+    .hero svg { max-width: 620px; }
+    .card { padding: 34px 44px; }
+    .course-grid { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; }
+    .course-grid:has(.rich) { grid-template-columns: repeat(2, 1fr); }  /* 설명 있는 AI 카드는 2개씩 */
+    .course label { padding: 20px; gap: 14px; }
+    .course .check { width: 40px; height: 40px; }
+    .q-title .num { width: 50px; height: 50px; line-height: 50px; }
+    .page-label { font-size: 24px; padding: 8px 28px; }
+    footer .logo { max-width: 180px; }
+    .hero .org { font-size: 27px; }
+    .hero h1 { font-size: 90px; }
+    .hero .sub { font-size: 43px; }
+    .hero .caption { font-size: 27px; }
+    .notice { font-size: 31px; }
+    .notice h2 { font-size: 43px; }
+    .q-title { font-size: 40px; }
+    .q-title .num { font-size: 31px; }
+    .q-help { font-size: 27px; }
+    .extra-tag { font-size: 25px; }
+    .course.rich .desc { font-size: 22px; }
+    .level-title { font-size: 27px; }
+    .level { font-size: 26px; }
+    .run-note { font-size: 25px; }
+    .time-info { font-size: 30px; }
+    .time-info .tag { font-size: 23px; }
+    .style-detail label { font-size: 27px; }
+    .style-detail .small { font-size: 22px; }
+    .sub-q h4 { font-size: 31px; }
+    .sub-q h4 .small { font-size: 23px; }
+    .chip span { font-size: 32px; }
+    .course label { font-size: 34px; }
+    .course .icon { font-size: 51px; }
+    .course .check { font-size: 27px; }
+    .detail-head { font-size: 27px; }
+    .detail-head .hint { font-size: 22px; }
+    .detail-item label { font-size: 27px; }
+    .opt-tag, .req-tag { font-size: 20px; }
+    input[type=text], textarea { font-size: 31px; }
+    .agree-box { font-size: 30px; }
+    .btn { font-size: 43px; }
+    .done h2 { font-size: 66px; }
+    .tab { font-size: 21px; }
+    .btn-sub { font-size: 39px; }
+    .warn { font-size: 30px; }
+    .cart-icon { font-size: 73px; }
+    .cart-count { font-size: 22px; }
+    .cart-items { font-size: 25px; }
+    .cart-msg { font-size: 29px; }
+    .flyer { font-size: 51px; }
+    footer { font-size: 26px; }
+    /* 인덱스 탭 크게 */
+    .tabs { gap: 6px; }
+    .tab { font-size: 28px; padding: 14px 7px 11px; border-radius: 16px 16px 0 0; }
+    .tab.now { padding-bottom: 16px; }
+    .tab .ok { width: 1.05em; height: 1.05em; }
+  }
+  /* 조금 좁은 PC(노트북 작은 화면)에서는 탭 7개가 한 줄에 들어가도록 살짝 작게 */
+  @media (min-width: 1100px) and (max-width: 1360px) {
+    .tab { font-size: 22px; padding: 13px 5px 10px; }
   }
 </style>
 </head>
@@ -1078,26 +1159,50 @@
   let current = 0;
   const total = steps.length - 1; // 표지를 뺀 질문 수
 
-  // 각 단계에서 '다음'을 누를 때 확인할 내용 (빈칸이면 안내문 표시)
+  // 각 단계에서 '다음'을 누를 때 확인할 내용 (빈칸이면 안내문 + 그 자리를 붉게 표시)
+  let needTarget = null; // 빠진 곳 (붉게 표시할 칸)
+  const box = name => document.querySelector(`input[name="${name}"]`).closest('.sub-q, .options');
+  function fail(msg, el) { needTarget = el; return msg; }
+
   function checkStep(n) {
+    needTarget = null;
     const f = new FormData(document.getElementById('surveyForm'));
-    if (n === 1 && f.get('agree') !== '동의') return '개인정보 수집·이용에 동의해야 조사에 참여할 수 있습니다.';
-    if (n === 2 && !f.get('workplace')) return '근무지를 선택해 주세요.';
-    if (n === 2 && !f.get('grade'))  return '직급을 선택해 주세요.';
-    if (n === 3 && f.getAll('course').length === 0) return '연수 과정을 하나 이상 담아 주세요.';
-    if (n === 3 && f.getAll('course').includes('기타') && !jobBasket.etcInput().value.trim()) {
-      jobBasket.etcInput().focus(); return '기타를 선택하셨다면 어떤 과정인지 적어 주세요.';
+    if (n === 1 && f.get('agree') !== '동의') return fail('개인정보 수집·이용에 동의해야 조사에 참여할 수 있습니다.', box('agree'));
+    if (n === 2 && !f.get('workplace')) return fail('근무지를 선택해 주세요.', box('workplace'));
+    if (n === 2 && !f.get('grade'))  return fail('직급을 선택해 주세요.', document.getElementById('gradeBox'));
+    if (n === 3 && f.getAll('course').length === 0) {
+      const grid = [...document.querySelectorAll('#grid-school, #grid-office')].find(g => g.style.display !== 'none');
+      return fail('연수 과정을 하나 이상 담아 주세요.', grid);
     }
-    if (n === 6 && f.getAll('aiCourse').length > 0 && !f.get('aiRun')) return '어떤 방식으로 듣고 싶은지 선택해 주세요.';
-    if (n === 6 && f.getAll('aiCourse').includes('기타') && !aiBasket.etcInput().value.trim()) {
-      aiBasket.etcInput().focus(); return '기타를 선택하셨다면 어떤 과정인지 적어 주세요.';
-    }
-    if (n === 4 && !f.get('place')) return '연수 장소를 선택해 주세요.';
-    if (n === 4 && !f.get('scale')) return '연수 규모를 선택해 주세요.';
-    if (n === 4 && f.getAll('lectureStyle').length === 0) return '진행 방식을 하나 이상 선택해 주세요.';
-    if (n === 5 && !f.get('time'))   return '연수 시간을 선택해 주세요.';
+    if (n === 3 && f.getAll('course').includes('기타') && !jobBasket.etcInput().value.trim())
+      return fail('기타를 선택하셨다면 어떤 과정인지 적어 주세요.', jobBasket.etcInput());
+    if (n === 4 && !f.get('place')) return fail('연수 장소를 선택해 주세요.', box('place'));
+    if (n === 4 && !f.get('scale')) return fail('연수 규모를 선택해 주세요.', box('scale'));
+    if (n === 4 && f.getAll('lectureStyle').length === 0) return fail('진행 방식을 하나 이상 선택해 주세요.', box('lectureStyle'));
+    if (n === 5 && !f.get('time'))   return fail('연수 시간을 선택해 주세요.', box('time'));
+    if (n === 6 && f.getAll('aiCourse').includes('기타') && !aiBasket.etcInput().value.trim())
+      return fail('기타를 선택하셨다면 어떤 과정인지 적어 주세요.', aiBasket.etcInput());
+    if (n === 6 && f.getAll('aiCourse').length > 0 && !f.get('aiRun'))
+      return fail('어떤 방식으로 듣고 싶은지 선택해 주세요.', document.getElementById('aiRunBox'));
     return '';
   }
+
+  // 빠진 곳으로 이동해서 붉게 깜빡이기
+  function showNeed() {
+    const el = needTarget;
+    if (!el) return;
+    document.querySelectorAll('.need').forEach(x => x.classList.remove('need'));
+    void el.offsetWidth;                 // 효과 다시 시작
+    el.classList.add('need');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (el.tagName === 'INPUT') setTimeout(() => el.focus({ preventScroll: true }), 400);
+  }
+  // 그 자리에서 고르거나 입력하면 붉은 표시 지우기
+  document.getElementById('surveyForm').addEventListener('input', e => {
+    const n = e.target.closest('.need');
+    if (n) n.classList.remove('need');
+    if (e.target.classList.contains('need')) e.target.classList.remove('need');
+  });
 
   // 인덱스 탭에 표시할 이름 (질문 순서대로)
   const tabNames = ['개인정보 동의', '근무지·직급', '연수 과정', '연수 방법', '연수 시간', '(추가) AI·디지털', '기타 의견'];
@@ -1151,7 +1256,7 @@
     if (dir > 0 && current > 0) {
       const msg = checkStep(current);
       const warn = steps[current].querySelector('.warn');
-      if (msg) { warn.textContent = msg; return; }
+      if (msg) { warn.textContent = msg; showNeed(); return; }
       warn.textContent = '';
     }
     show(Math.min(Math.max(current + dir, 0), total));
@@ -1170,7 +1275,7 @@
     const f = new FormData(form);
 
     const msg = checkStep(current);
-    if (msg) { steps[current].querySelector('.warn').textContent = msg; return; }
+    if (msg) { steps[current].querySelector('.warn').textContent = msg; showNeed(); return; }
 
     const styles = f.getAll('lectureStyle');
     // 스프레드시트 '응답' 시트의 열 이름과 똑같이 맞춘 한 줄
