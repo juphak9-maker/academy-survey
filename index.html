@@ -829,6 +829,70 @@
   .send-fail button { margin-left: 8px; font: inherit; border: 2px solid var(--tomato); background: #fff; color: var(--tomato); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
   .done .send-fail, .done .send-fail * { font-family: 'NotoKR', sans-serif; font-size: 18px; }
   @media (min-width: 1100px) { .done .send-fail, .done .send-fail * { font-size: 22px; } }
+  /* "+1" 조금 작게 */
+  .prog-plus { font-size: 14px; top: -2px; }
+  @media (min-width: 1100px) { .prog-plus { font-size: 17px; } }
+  @media (max-width: 520px) { .prog-plus { font-size: 11px; left: 20px; top: -4px; } }
+  /* 연수 방법·시간: 과정별 묶음 없이 처음처럼 */
+  .method-block.plain { border: none; padding: 0; margin: 0; background: none; overflow: visible; }
+  .method-block.plain .method-head { display: none; }
+  /* AI 운영 방식 미선택: 다른 항목처럼 빨갛게 */
+  .run-box.show.need {
+    border-color: var(--tomato); background-color: #fff4f2; padding: 22px 24px 18px;
+    box-shadow: 0 0 0 5px rgba(217,67,54,.18);
+    animation: needShake .45s ease, needBlink 1.2s ease .45s 2;
+  }
+  .run-box.show.need .run-head { color: var(--tomato); }
+  /* 휴대폰: 선택칸과 글씨를 조금 작게 */
+  @media (max-width: 520px) {
+    .options { gap: 8px; }
+    .chip span { font-size: 21px; padding: 7px 14px; }
+    .course-grid { gap: 8px; }
+    .course label { font-size: 20px; padding: 8px 10px; gap: 8px; min-height: 0; }
+    .course .icon { font-size: 24px; }
+    .course.ai label { padding: 10px 10px; }
+    .run-opts { gap: 8px; }
+    .run-opt > span { padding: 9px 8px; }
+    .run-opt b { font-size: 22px; }
+    .run-opt small { font-size: 17px; }
+  }
+  /* AI 운영 방식 말풍선 */
+  .run-opt.rt { position: relative; }
+  .run-opt.rt .tip { right: auto; transform: translateY(6px); }
+  .run-opt.rt .tip, .run-opt.rt .tip * { font-family: 'NotoKR', sans-serif; font-weight: 400; }
+  .run-opt.rt::after {
+    content: ''; position: absolute; left: 50%; bottom: calc(100% - 6px); margin-left: -10px; z-index: 31;
+    border: 10px solid transparent; border-top-color: #2f3b2c; opacity: 0; transition: opacity .18s; pointer-events: none;
+  }
+  .run-opt.rt.tip-show .tip { opacity: 1; transform: none; }
+  .run-opt.rt.tip-show::after { opacity: 1; }
+  @media (hover: hover) {
+    .run-opt.rt:hover .tip { opacity: 1; transform: none; }
+    .run-opt.rt:hover::after { opacity: 1; }
+  }
+  .run-opt > span { min-height: 0; justify-content: center; }
+  @media (max-width: 599px) { .run-opt.rt .tip { left: 0; right: 0; } }
+  /* 네모난 선택칸(연수 과정·AI 과정) 높이 줄이기 */
+  .course label, .course.ai label, .course.ai:not(.etc) label { padding-top: 10px; padding-bottom: 10px; line-height: 1.25; }
+  @media (min-width: 1100px) { .course .icon { font-size: 40px; } }
+  @media (max-width: 520px) {
+    .course label, .course.ai label, .course.ai:not(.etc) label { padding-top: 5px; padding-bottom: 5px; }
+    .course .icon { font-size: 21px; }
+  }
+  /* 최대 개수 초과 안내 말풍선 */
+  .limit-pop { position: fixed; z-index: 80; background: var(--tomato); color: #fff; border-radius: 14px; padding: 10px 16px;
+    font-family: 'NotoKR', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.45; text-align: center;
+    box-shadow: 0 8px 20px rgba(217,67,54,.3); pointer-events: none; animation: limitIn .28s cubic-bezier(.3,1.5,.5,1); }
+  .limit-pop small { font-weight: 400; font-size: 14px; opacity: .95; }
+  .limit-pop::after { content: ''; position: absolute; top: 100%; left: var(--tail, 50%); margin-left: -9px;
+    border: 9px solid transparent; border-top-color: var(--tomato); }
+  .limit-pop.below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--tomato); }
+  .limit-pop.bye { opacity: 0; transform: translateY(-6px); transition: opacity .25s, transform .25s; }
+  @keyframes limitIn { from { opacity: 0; transform: translateY(8px) scale(.9); } to { opacity: 1; transform: none; } }
+  .course.limit-shake label { animation: needShake .45s ease; border-color: var(--tomato) !important; }
+  @media (min-width: 1100px) { .limit-pop { font-size: 19px; padding: 12px 20px; } .limit-pop small { font-size: 16px; } }
+  .course.no-tip .tip { opacity: 0 !important; }
+  .course.no-tip::after { opacity: 0 !important; }
 </style>
 </head>
 <body>
@@ -868,95 +932,7 @@
   <!-- 장바구니 뒤쪽 테두리 -->
   <path d="M78 112 Q210 100 342 112" stroke="#a9cca3" stroke-width="3" fill="none" stroke-linecap="round"/>
 
-  <!-- ===== 내용물 (뒤→앞 순서로 겹쳐 쌓기) ===== -->
-  <!-- [뒷줄] 새싹 화분 -->
-  <g stroke-linecap="round">
-    <path d="M112 150 C110 120 106 100 98 82" stroke="#3f7d3a" stroke-width="4" fill="none"/>
-    <path d="M102 92 C84 94 72 84 72 70 C88 68 100 78 102 92Z" fill="#7bb661"/>
-    <path d="M100 84 C102 66 114 56 128 58 C128 74 116 84 100 84Z" fill="#8cc46f"/>
-    <path d="M108 112 C122 102 138 104 144 114 C132 124 116 122 108 112Z" fill="#5f9a4f"/>
-  </g>
-  <!-- [뒷줄] 돌돌 만 수료증 -->
-  <g transform="translate(136 86) rotate(-18)">
-    <rect x="0" y="0" width="22" height="80" rx="11" fill="#fff7e6" stroke="#e6c995" stroke-width="2"/>
-    <ellipse cx="11" cy="4" rx="11" ry="5" fill="#f3e2bd"/>
-    <rect x="-2" y="34" width="26" height="8" rx="3" fill="#e2574c"/>
-    <path d="M11 42 L5 58 L11 54 L17 58Z" fill="#e2574c"/>
-  </g>
-  <!-- [뒷줄] 자 -->
-  <g transform="translate(214 74) rotate(10)">
-    <rect x="0" y="0" width="16" height="84" rx="3" fill="#9fd3e6"/>
-    <path d="M0 10 h7 M0 20 h5 M0 30 h7 M0 40 h5 M0 50 h7 M0 60 h5 M0 70 h7" stroke="#5aa7c2" stroke-width="2"/>
-  </g>
-  <!-- [뒷줄] 연필 -->
-  <g transform="translate(282 64) rotate(20)">
-    <rect x="0" y="0" width="15" height="11" rx="5" fill="#f4a3b5"/>
-    <rect x="0" y="10" width="15" height="6" fill="#c9d2d6"/>
-    <rect x="0" y="16" width="15" height="74" fill="#f7c948"/>
-    <rect x="5" y="16" width="5" height="74" fill="#f2b632"/>
-    <path d="M0 90 L15 90 L7.5 108Z" fill="#f1d3a8"/>
-  </g>
-  <!-- [뒷줄] 머그컵 -->
-  <g transform="translate(300 104)">
-    <path d="M34 12 C46 12 46 30 34 30" stroke="#9fd3c4" stroke-width="5" fill="none"/>
-    <rect x="0" y="0" width="36" height="44" rx="8" fill="#bfe6da"/>
-    <rect x="0" y="0" width="36" height="9" rx="4" fill="#8a5a3c"/>
-    <path d="M12 22 C12 18 18 18 18 22 C18 18 24 18 24 22 C24 27 18 30 18 30 C18 30 12 27 12 22Z" fill="#ffffff"/>
-  </g>
-
-  <!-- [가운뎃줄] 초록 파일철 -->
-  <g transform="translate(84 112) rotate(-8)">
-    <path d="M0 8 L22 8 L28 0 L58 0 L58 72 L0 72Z" fill="#6fae66"/>
-    <rect x="6" y="14" width="46" height="52" rx="3" fill="#ffffff"/>
-    <rect x="12" y="22" width="30" height="4" rx="2" fill="#cfe5ca"/>
-    <rect x="12" y="32" width="34" height="4" rx="2" fill="#cfe5ca"/>
-    <rect x="12" y="42" width="24" height="4" rx="2" fill="#cfe5ca"/>
-  </g>
-  <!-- [가운뎃줄] 책 세 권 -->
-  <g transform="translate(150 106) rotate(-4)">
-    <rect x="6" y="0" width="86" height="22" rx="5" fill="#5f9a5a"/>
-    <rect x="11" y="5" width="76" height="4" rx="2" fill="#dbeed6"/>
-    <path d="M70 0 L70 -14 L76 -9 L82 -14 L82 0Z" fill="#e2574c"/>
-    <rect x="0" y="22" width="94" height="24" rx="5" fill="#f5cf62"/>
-    <rect x="5" y="28" width="84" height="4" rx="2" fill="#fff3c9"/>
-    <rect x="8" y="46" width="84" height="24" rx="5" fill="#88b8e0"/>
-    <rect x="13" y="52" width="74" height="4" rx="2" fill="#e3f0fb"/>
-  </g>
-  <!-- [가운뎃줄] 계산기 -->
-  <g transform="translate(250 112) rotate(9)">
-    <rect x="0" y="0" width="60" height="80" rx="12" fill="#f08a4b"/>
-    <rect x="8" y="8" width="44" height="17" rx="5" fill="#fff4ea"/>
-    <rect x="31" y="14" width="15" height="5" rx="2" fill="#f5b98f"/>
-    <g fill="#fff4ea">
-      <circle cx="17" cy="38" r="5"/><circle cx="30" cy="38" r="5"/><circle cx="43" cy="38" r="5" fill="#ffd36e"/>
-      <circle cx="17" cy="52" r="5"/><circle cx="30" cy="52" r="5"/><circle cx="43" cy="52" r="5"/>
-      <circle cx="17" cy="66" r="5"/><circle cx="30" cy="66" r="5"/><circle cx="43" cy="66" r="5" fill="#ffd36e"/>
-    </g>
-  </g>
-
-  <!-- [앞줄] 민트 포스트잇 -->
-  <g transform="translate(112 160) rotate(-10)">
-    <rect x="0" y="0" width="46" height="44" rx="4" fill="#bfe3c4"/>
-    <path d="M9 15 Q23 9 37 15 M9 27 Q19 23 29 27" stroke="#7fbf8a" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </g>
-  <!-- [앞줄] 사과 -->
-  <g transform="translate(196 158)">
-    <path d="M24 8 C24 2 27 -2 31 -4" stroke="#7a5236" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <path d="M27 4 C33 -6 44 -4 46 2 C38 8 31 8 27 4Z" fill="#7bb661"/>
-    <path d="M24 10 C14 2 0 8 0 24 C0 40 12 52 24 48 C36 52 48 40 48 24 C48 8 34 2 24 10Z" fill="#ef6b5b"/>
-    <ellipse cx="12" cy="20" rx="5" ry="8" fill="#ffffff" opacity=".35"/>
-  </g>
-  <!-- [앞줄] 노란 포스트잇 -->
-  <g transform="translate(262 164) rotate(12)">
-    <rect x="0" y="0" width="44" height="42" rx="4" fill="#ffe58a"/>
-    <path d="M10 20 L18 28 L34 12" stroke="#e8a93a" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-  <!-- [앞줄] 집게 -->
-  <g transform="translate(160 176) rotate(-8)">
-    <rect x="0" y="8" width="26" height="20" rx="4" fill="#4b5d67"/>
-    <path d="M5 8 L9 -4 M21 8 L17 -4" stroke="#b8c4ca" stroke-width="3" stroke-linecap="round"/>
-  </g>
-
+  <!-- 표지 장바구니는 비워 둠 (제출하면 완료 화면에서 가득 채워짐) -->
   <!-- ===== 장바구니 몸통 (앞쪽) ===== -->
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
     <!-- 바깥 테두리 -->
@@ -1103,7 +1079,7 @@
     <!-- ===================== 질문 4. 연수 방법 ===================== -->
     <section class="card">
       <h3 class="q-title"><span class="num">4</span>희망하는 연수 방법 <span class="req">*</span></h3>
-      <p class="q-help" id="methodHelp">③에서 담은 연수 과정을 어떻게 듣고 싶은지 골라 주세요</p>
+      <p class="q-help" id="methodHelp">희망하는 연수 방법을 골라 주세요</p>
 
       <!-- 담은 과정마다 하나씩 (아래 스크립트가 만들어요) -->
       <div id="methodBlocks"></div>
@@ -1119,7 +1095,7 @@
     <!-- ===================== 질문 5. 연수 시간 ===================== -->
     <section class="card">
       <h3 class="q-title"><span class="num">5</span>희망하는 연수 시간 <span class="req">*</span></h3>
-      <p class="q-help" id="timeHelp">③에서 담은 연수 과정 기준 · 하나만 선택</p>
+      <p class="q-help" id="timeHelp">하나만 선택</p>
       <!-- 담은 과정마다 하나씩 (아래 스크립트가 만들어요) -->
       <div id="timeBlocks"></div>
       <div class="warn"></div>
@@ -1180,11 +1156,10 @@
       <div class="run-box" id="aiRunBox">
         <div class="run-head">🗓️ 담은 AI·디지털 과정은 <b>어떤 방식</b>으로 듣고 싶으세요? <span class="req-tag">필수</span></div>
         <div class="run-options">
-          <label class="run-opt"><input type="radio" name="aiRun" value="1회 특강"><span><b>1회 특강</b><small>하루에 끝나는 과정</small></span></label>
-          <label class="run-opt"><input type="radio" name="aiRun" value="연속 과정"><span><b>연속 과정</b><small>2~4회 나눠서 진행<br>(예: 주 1회 × 4주)</small></span></label>
-          <label class="run-opt"><input type="radio" name="aiRun" value="상관없음"><span><b>상관없음</b><small>어느 방식이든 좋아요</small></span></label>
+          <label class="run-opt rt"><input type="radio" name="aiRun" value="1회 특강"><span><b>1회 특강</b></span><div class="tip"><div class="tip-row"><span class="tk">📅 진행</span>하루에 끝나는 과정</div></div></label>
+          <label class="run-opt rt"><input type="radio" name="aiRun" value="연속 과정"><span><b>연속 과정</b></span><div class="tip"><div class="tip-row"><span class="tk">📅 진행</span>2~4회 나눠서 진행 (예: 주 1회 × 4주)</div><div class="tip-row"><span class="tk">💡 특징</span>배운 내용을 업무에 써 보고, 다음 시간에 이어서 배워요</div></div></label>
+          <label class="run-opt"><input type="radio" name="aiRun" value="상관없음"><span><b>상관없음</b></span></label>
         </div>
-        <p class="run-note">💡 연속 과정은 배운 내용을 업무에 써 보고, 다음 시간에 이어서 배우는 방식이에요.</p>
       </div>
       <div class="warn"></div>
       <div class="nav">
@@ -1398,11 +1373,14 @@
     const num = pb.querySelector('.prog-n');
     num.textContent = k + '/' + items.length;
     if (added > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // 물건이 떨어질 때마다: 바구니 통통 + 노란 반짝이
+      // 물건이 떨어질 때마다: 바구니 통통 + 노란 반짝이 + 작은 "+1"
       for (let j = 0; j < added; j++) {
         setTimeout(() => {
           pb.classList.remove('bump'); void pb.offsetWidth; pb.classList.add('bump');
           sparkle(pb.querySelector('svg'));
+          const plus = document.createElement('span');
+          plus.className = 'prog-plus'; plus.textContent = '+1';
+          pb.appendChild(plus); setTimeout(() => plus.remove(), 900);
           num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop');
         }, 350 + j * 180 + 380);
       }
@@ -1472,8 +1450,9 @@
     });
   }
   function drawMethods() {
-    const names = chosenCourses();
-    const n = Math.max(1, Math.min(2, names.length));
+    // 과정과 상관없이 전체적으로 한 번만 묻기
+    const names = [''];
+    const n = 1;
     mBlocks.forEach((blk, k) => {
       const name = names[k] || '';
       if (madeFor[k] !== name) {           // 과정이 바뀌었으면 그 칸 선택을 지움
@@ -1484,10 +1463,9 @@
       blk.style.display = k < n ? '' : 'none';
       blk.querySelector('.m-name').textContent = name;
       blk.classList.toggle('solo', n === 1);
+      blk.classList.add('plain');
     });
-    document.getElementById('methodHelp').textContent = n === 2
-      ? '③에서 담은 과정 2개를 각각 어떻게 듣고 싶은지 골라 주세요'
-      : '③에서 담은 연수 과정을 어떻게 듣고 싶은지 골라 주세요';
+    document.getElementById('methodHelp').textContent = '희망하는 연수 방법을 골라 주세요';
   }
   const methodCount = () => mBlocks.filter(b => b.style.display !== 'none').length;
 
@@ -1560,8 +1538,9 @@
     box.classList.remove('show'); void box.offsetWidth; box.classList.add('show'); // 바꿀 때마다 살짝 다시 나타나기
   });
   function drawTimes() {
-    const names = chosenCourses();
-    const n = Math.max(1, Math.min(2, names.length));
+    // 과정과 상관없이 전체적으로 한 번만 묻기
+    const names = [''];
+    const n = 1;
     tBlocks.forEach((blk, k) => {
       const name = names[k] || '';
       if (tMadeFor[k] !== name) {           // 과정이 바뀌었으면 그 칸 선택을 지움
@@ -1574,10 +1553,9 @@
       blk.style.display = k < n ? '' : 'none';
       blk.querySelector('.m-name').textContent = name;
       blk.classList.toggle('solo', n === 1);
+      blk.classList.add('plain');
     });
-    document.getElementById('timeHelp').textContent = n === 2
-      ? '③에서 담은 과정 2개를 각각 언제 듣고 싶은지 골라 주세요 · 과정마다 하나씩'
-      : '③에서 담은 연수 과정 기준 · 하나만 선택';
+    document.getElementById('timeHelp').textContent = '하나만 선택';
   }
   const timeCount = () => tBlocks.filter(b => b.style.display !== 'none').length;
 
@@ -1595,6 +1573,32 @@
   /* =========================================================
      장바구니 담기 (연수 과정 화면, AI·디지털 화면에서 함께 사용)
      ========================================================= */
+  /* ---------- 최대 개수 초과: 누른 칸 바로 위에 빨간 안내 말풍선 ---------- */
+  function limitPop(courseEl) {
+    document.querySelectorAll('.limit-pop').forEach(x => x.remove());
+    const r = courseEl.getBoundingClientRect();
+    const pop = document.createElement('div');
+    pop.className = 'limit-pop';
+    pop.innerHTML = `🧺 최대 ${MAX_COURSE}개까지 담을 수 있어요!<br><small>담긴 과정을 하나 빼고 골라 주세요</small>`;
+    document.body.appendChild(pop);
+    const w = pop.offsetWidth, h = pop.offsetHeight;
+    let left = r.left + r.width / 2 - w / 2;
+    left = Math.max(8, Math.min(left, innerWidth - w - 8));
+    let top = r.top - h - 12;
+    if (top < 8) { top = r.bottom + 12; pop.classList.add('below'); }
+    pop.style.left = left + 'px'; pop.style.top = top + 'px';
+    pop.style.setProperty('--tail', (r.left + r.width / 2 - left) + 'px');
+    courseEl.classList.remove('limit-shake'); void courseEl.offsetWidth; courseEl.classList.add('limit-shake');
+    // 안내가 가려지지 않게 과정 말풍선은 잠깐 숨김
+    document.querySelectorAll('.course.tip-show').forEach(x => x.classList.remove('tip-show'));
+    courseEl.classList.add('no-tip');
+    courseEl.addEventListener('mouseleave', () => courseEl.classList.remove('no-tip'), { once: true });
+    setTimeout(() => courseEl.classList.remove('no-tip'), 2200);
+    const bye = () => { pop.classList.add('bye'); setTimeout(() => pop.remove(), 300); window.removeEventListener('scroll', bye); };
+    setTimeout(bye, 2200);
+    window.addEventListener('scroll', bye, { once: true, passive: true });
+  }
+
   const MAX_COURSE = 2; // 고를 수 있는 최대 개수 (바꾸려면 이 숫자만 수정)
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1707,6 +1711,7 @@
         m.textContent = `최대 ${MAX_COURSE}개까지 담을 수 있어요!`;
         m.classList.add('show');
         clearTimeout(m.timer); m.timer = setTimeout(() => m.classList.remove('show'), 1800);
+        limitPop(c.closest('.course'));   // 누른 칸 바로 위에도 안내
       }
     }));
 
@@ -1789,6 +1794,26 @@
       document.querySelectorAll('.course.tip-show').forEach(x => x !== c && x.classList.remove('tip-show'));
       c.classList.add('tip-show');
       clearTimeout(c.tipTimer); c.tipTimer = setTimeout(() => c.classList.remove('tip-show'), 3000);
+    });
+  });
+
+  /* ---------- AI 운영 방식(1회 특강·연속 과정): 마우스를 올리면 상세 말풍선 ---------- */
+  document.querySelectorAll('.run-opt.rt').forEach(opt => {
+    const tip = opt.querySelector('.tip');
+    const place = () => {
+      if (matchMedia('(max-width: 599px)').matches) { tip.style.left = ''; return; }
+      const r = opt.getBoundingClientRect(), w = tip.offsetWidth;
+      let left = (r.width - w) / 2;
+      left = Math.max(8 - r.left, Math.min(left, innerWidth - 8 - w - r.left));
+      tip.style.left = left + 'px';
+    };
+    opt.addEventListener('mouseenter', place);
+    opt.querySelector('input').addEventListener('change', () => {   // 휴대폰: 누르면 3초 동안
+      if (!matchMedia('(hover: none)').matches) return;
+      place();
+      document.querySelectorAll('.run-opt.tip-show').forEach(x => x !== opt && x.classList.remove('tip-show'));
+      opt.classList.add('tip-show');
+      clearTimeout(opt.tipTimer); opt.tipTimer = setTimeout(() => opt.classList.remove('tip-show'), 3000);
     });
   });
 
@@ -2048,10 +2073,7 @@
     if (msg) { steps[current].querySelector('.warn').textContent = msg; showNeed(); return; }
 
     // 연수 방법: 과정마다 "과정명: 값" 으로 묶기 (과정 2개면 / 로 구분)
-    const per = fn => [...Array(methodCount())].map((_, k) => {
-      const v = fn(k + 1);
-      return v ? `${madeFor[k] || '과정'}: ${v}` : '';
-    }).filter(Boolean).join(' / ');
+    const per = fn => fn(1) || '';  // 전체 기준으로 하나만
     const stylesOf = i => f.getAll('lectureStyle' + i);
     // 스프레드시트 '응답' 시트의 열 이름과 똑같이 맞춘 한 줄
     const answer = {
@@ -2065,11 +2087,11 @@
       '진행방식': per(i => joinList(stylesOf(i))),
       '실습 희망 내용': per(i => stylesOf(i).some(v => v.startsWith('실습')) ? (f.get('practiceDetail' + i) || '').trim() : ''),
       '사례토론 희망 내용': per(i => stylesOf(i).some(v => v.startsWith('사례')) ? (f.get('caseDetail' + i) || '').trim() : ''),
-      '연수시간': [...Array(timeCount())].map((_, k) => {
-        let v = f.get('time' + (k + 1));
-        if (v === '기타') { const r = etcTime(k + 1); v = `기타 ${r.dur}(${r.a}~${r.b})`; }
-        return v ? `${tMadeFor[k] || '과정'}: ${v}` : '';
-      }).filter(Boolean).join(' / '),
+      '연수시간': (() => {
+        let v = f.get('time1') || '';
+        if (v === '기타') { const r = etcTime(1); v = `기타 ${r.dur}(${r.a}~${r.b})`; }
+        return v;
+      })(),
       'AI·디지털 과정': joinList(f.getAll('aiCourse')),
       'AI·디지털 세부내용': joinDetails(aiBasket.details()),
       'AI·디지털 운영방식': f.get('aiRun') || '',
