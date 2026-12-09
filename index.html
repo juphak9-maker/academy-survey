@@ -893,24 +893,122 @@
   @media (min-width: 1100px) { .limit-pop { font-size: 19px; padding: 12px 20px; } .limit-pop small { font-size: 16px; } }
   .course.no-tip .tip { opacity: 0 !important; }
   .course.no-tip::after { opacity: 0 !important; }
+  /* 위쪽 장바구니 크게: 물건이 위로 쌓이는 게 잘 보이게 */
+  .prog-basket { margin: -80px 6px -14px -20px; }
+  .prog-basket svg { width: 116px; height: 107px; }
+  .prog-basket .pi { transform: translateY(-110px) rotate(-25deg) scale(.6); }
+  .prog-basket .pi.on { transform: none; }
+  .prog-plus { left: 40px; top: -14px; }
+  @media (min-width: 1100px) {
+    .prog-basket { margin: -112px 10px -20px -30px; }
+    .prog-basket svg { width: 160px; height: 147px; }
+    .prog-plus { left: 76px; top: -22px; }
+  }
+  @media (max-width: 520px) {
+    .prog-basket { margin: -48px 2px -9px -10px; }
+    .prog-basket svg { width: 72px; height: 66px; }
+    .prog-plus { left: 24px; top: -10px; }
+  }
+  /* 위쪽 장바구니: 표지와 같은 철망 바구니 + 교육 물품 */
+  .prog-basket { margin: -48px 6px -4px -14px; }
+  .prog-basket svg { width: 104px; height: 70px; }
+  .prog-basket .pi { transform: translateY(-170px) rotate(-20deg); transform-box: fill-box; transform-origin: center; }
+  .prog-basket .pi.on { transform: none; }
+  .prog-plus { left: 46px; top: -12px; }
+  @media (min-width: 1100px) {
+    .prog-basket { margin: -66px 10px -6px -18px; }
+    .prog-basket svg { width: 140px; height: 95px; }
+    .prog-plus { left: 62px; top: -16px; }
+  }
+  @media (max-width: 520px) {
+    .prog-basket { margin: -30px 2px -3px -8px; }
+    .prog-basket svg { width: 70px; height: 47px; }
+    .prog-plus { left: 30px; top: -8px; }
+  }
+  /* 선택칸 줄 사이(위아래) 간격 조금 넓게 */
+  .course-grid, .course-grid.ai-basic, .course-grid.ai-adv { row-gap: 26px; }
+  @media (max-width: 520px) { .course-grid, .course-grid.ai-basic, .course-grid.ai-adv { row-gap: 13px; } }
+  /* AI 과정 칸 줄 사이 더 넓게 */
+  .course-grid.ai-basic:has(.course.ai), .course-grid.ai-adv:has(.course.ai) { row-gap: 34px; }
+  @media (max-width: 520px) { .course-grid.ai-basic:has(.course.ai), .course-grid.ai-adv:has(.course.ai) { row-gap: 18px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <!-- 모든 화면 맨 위 작은 제목 -->
-  <div class="page-label" id="pageLabel" style="display:none"><span class="prog-basket" aria-hidden="true"><svg viewBox="0 0 64 52">
-      <g class="pi"><circle cx="16" cy="27" r="7" fill="#f28b82"/><path d="M16 20 q1 -4 4 -5" stroke="#7a5230" stroke-width="1.6" fill="none"/></g>
-      <g class="pi"><rect x="22" y="12" width="11" height="17" rx="2" fill="#90caf9" transform="rotate(-10 27 20)"/></g>
-      <g class="pi"><path d="M36 28 c-4 -1 -3 -9 3 -8 h8 c6 -1 7 7 3 8 v6 h-14z" fill="#ffcc80"/></g>
-      <g class="pi"><path d="M44 26 c0 -9 6 -13 14 -13 c0 9 -6 13 -14 13z" fill="#81c784"/></g>
-      <g class="pi"><rect x="27" y="6" width="9" height="20" rx="2" fill="#e3f2fd" stroke="#90caf9" stroke-width="1.4"/></g>
-      <g class="pi"><ellipse cx="22" cy="10" rx="7" ry="5" fill="#ffd54f"/></g>
-      <g class="pi"><rect x="40" y="3" width="5" height="22" rx="1.5" fill="#f7c948" transform="rotate(18 42 14)"/></g>
-      <path d="M6 28 H58 L52 49 H12 Z" fill="#6fae66"/>
-      <path d="M13 33 H51 M15 40 H49 M22 29 V48 M32 29 V48 M42 29 V48" stroke="#a5d6a7" stroke-width="2" stroke-linecap="round"/>
-      <rect x="3" y="25" width="58" height="5" rx="2.5" fill="#3f7d3a"/>
-    </svg><b class="prog-n"></b></span><span>고양교육지원청 직무아카데미 사전 수요조사</span></div>
+  <div class="page-label" id="pageLabel" style="display:none"><span class="prog-basket" aria-hidden="true"><svg viewBox="40 0 340 230">
+  <path d="M78 112 Q210 100 342 112" stroke="#a9cca3" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g class="pi" data-o="6"><g stroke-linecap="round">
+    <path d="M112 150 C110 120 106 100 98 82" stroke="#3f7d3a" stroke-width="4" fill="none"/>
+    <path d="M102 92 C84 94 72 84 72 70 C88 68 100 78 102 92Z" fill="#7bb661"/>
+    <path d="M100 84 C102 66 114 56 128 58 C128 74 116 84 100 84Z" fill="#8cc46f"/>
+    <path d="M108 112 C122 102 138 104 144 114 C132 124 116 122 108 112Z" fill="#5f9a4f"/>
+  </g></g>
+  <g class="pi" data-o="5"><g transform="translate(136 86) rotate(-18)">
+    <rect x="0" y="0" width="22" height="80" rx="11" fill="#fff7e6" stroke="#e6c995" stroke-width="2"/>
+    <ellipse cx="11" cy="4" rx="11" ry="5" fill="#f3e2bd"/>
+    <rect x="-2" y="34" width="26" height="8" rx="3" fill="#e2574c"/>
+    <path d="M11 42 L5 58 L11 54 L17 58Z" fill="#e2574c"/>
+  </g></g>
+  
+  
+  <g class="pi" data-o="4"><g transform="translate(300 104)">
+    <path d="M34 12 C46 12 46 30 34 30" stroke="#9fd3c4" stroke-width="5" fill="none"/>
+    <rect x="0" y="0" width="36" height="44" rx="8" fill="#bfe6da"/>
+    <rect x="0" y="0" width="36" height="9" rx="4" fill="#8a5a3c"/>
+    <path d="M12 22 C12 18 18 18 18 22 C18 18 24 18 24 22 C24 27 18 30 18 30 C18 30 12 27 12 22Z" fill="#ffffff"/>
+  </g></g>
+  
+  <g class="pi" data-o="0"><g transform="translate(150 106) rotate(-4)">
+    <rect x="6" y="0" width="86" height="22" rx="5" fill="#5f9a5a"/>
+    <rect x="11" y="5" width="76" height="4" rx="2" fill="#dbeed6"/>
+    <path d="M70 0 L70 -14 L76 -9 L82 -14 L82 0Z" fill="#e2574c"/>
+    <rect x="0" y="22" width="94" height="24" rx="5" fill="#f5cf62"/>
+    <rect x="5" y="28" width="84" height="4" rx="2" fill="#fff3c9"/>
+    <rect x="8" y="46" width="84" height="24" rx="5" fill="#88b8e0"/>
+    <rect x="13" y="52" width="74" height="4" rx="2" fill="#e3f0fb"/>
+  </g></g>
+  <g class="pi" data-o="1"><g transform="translate(250 112) rotate(9)">
+    <rect x="0" y="0" width="60" height="80" rx="12" fill="#f08a4b"/>
+    <rect x="8" y="8" width="44" height="17" rx="5" fill="#fff4ea"/>
+    <rect x="31" y="14" width="15" height="5" rx="2" fill="#f5b98f"/>
+    <g fill="#fff4ea">
+      <circle cx="17" cy="38" r="5"/><circle cx="30" cy="38" r="5"/><circle cx="43" cy="38" r="5" fill="#ffd36e"/>
+      <circle cx="17" cy="52" r="5"/><circle cx="30" cy="52" r="5"/><circle cx="43" cy="52" r="5"/>
+      <circle cx="17" cy="66" r="5"/><circle cx="30" cy="66" r="5"/><circle cx="43" cy="66" r="5" fill="#ffd36e"/>
+    </g>
+  </g></g>
+  
+  <g class="pi" data-o="2"><g transform="translate(196 158)">
+    <path d="M24 8 C24 2 27 -2 31 -4" stroke="#7a5236" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M27 4 C33 -6 44 -4 46 2 C38 8 31 8 27 4Z" fill="#7bb661"/>
+    <path d="M24 10 C14 2 0 8 0 24 C0 40 12 52 24 48 C36 52 48 40 48 24 C48 8 34 2 24 10Z" fill="#ef6b5b"/>
+    <ellipse cx="12" cy="20" rx="5" ry="8" fill="#ffffff" opacity=".35"/>
+  </g></g>
+  <g class="pi" data-o="3"><g transform="translate(262 164) rotate(12)">
+    <rect x="0" y="0" width="44" height="42" rx="4" fill="#ffe58a"/>
+    <path d="M10 20 L18 28 L34 12" stroke="#e8a93a" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></g>
+  
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M74 120 Q210 132 346 120 L330 204 Q326 216 310 216 L110 216 Q94 216 90 204 Z"
+          fill="none" stroke="#8fbf89" stroke-width="3.5"/>
+    <path d="M80 148 Q210 158 340 148" stroke="#b6d6b0" stroke-width="2.5"/>
+    <path d="M85 176 Q210 184 335 176" stroke="#b6d6b0" stroke-width="2.5"/>
+    <path d="M114 124 Q117 170 120 216" stroke="#b6d6b0" stroke-width="2.5"/>
+    <path d="M152 127 Q154 172 156 216" stroke="#b6d6b0" stroke-width="2.5"/>
+    <path d="M191 129 Q192 172 193 216" stroke="#b6d6b0" stroke-width="2.5"/>
+    <path d="M229 129 Q228 172 227 216" stroke="#b6d6b0" stroke-width="2.5"/>
+    <path d="M268 127 Q266 172 264 216" stroke="#b6d6b0" stroke-width="2.5"/>
+    <path d="M306 124 Q303 170 300 216" stroke="#b6d6b0" stroke-width="2.5"/>
+    <path d="M72 120 Q210 133 348 120" stroke="#5f9a5a" stroke-width="6"/>
+  </g>
+  <path d="M72 120 C60 80 70 60 96 62" stroke="#5f9a5a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M348 120 C360 80 350 60 324 62" stroke="#5f9a5a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <circle cx="122" cy="220" r="5" fill="#5f9a5a"/>
+  <circle cx="298" cy="220" r="5" fill="#5f9a5a"/>
+</svg><b class="prog-n"></b></span><span>고양교육지원청 직무아카데미 사전 수요조사</span></div>
 
   <!-- 인덱스 탭 (질문 화면에서만 보임) – 탭 이름은 아래 tabNames에서 바꿀 수 있어요 -->
   <div class="progress" id="progress"><div class="tabs" id="tabs"></div></div>
@@ -961,7 +1059,7 @@
     <div class="caption">필요한 연수를 장바구니에 담아 주세요!</div>
   </section>
 
-  <div class="submit-area"><button type="button" class="btn" onclick="go(1)">🧺 조사 시작하기</button></div>
+  <div class="submit-area"><button type="button" class="btn" onclick="go(1)">🧺 시작하기</button></div>
   </div>
 
     <div class="step">
@@ -1026,7 +1124,7 @@
          id, value, 이름만 바꿔 주세요. -->
     <section class="card">
       <h3 class="q-title"><span class="num">3</span>듣고 싶은 <span id="courseKind">직무</span> 연수 과정을 담아 주세요 <span class="req">*</span></h3>
-      <p class="q-help"><b class="limit">최대 2개까지</b> 선택 가능 · 선택하면 아래에 세부 내용을 적는 칸이 나타납니다<br>👆 과정에 마우스를 올리면(휴대폰은 누르면) 배우는 내용이 보여요</p>
+      <p class="q-help"><b class="limit">최대 2개까지</b> 선택 가능 · 선택하면 아래에 세부 내용을 적는 칸이 나타납니다<br>👆 과정에 마우스를 올리면(휴대폰은 누르면) 배우는 내용이 보여요<br>↩️ 고른 과정을 <b>한 번 더 누르면 선택이 취소</b>돼요</p>
       <!-- [학교] 직무 과정 -->
       <div class="course-grid" id="grid-school">
         <div class="course"><input type="checkbox" id="c1" name="course" value="급여"><label for="c1"><span class="icon">💰</span>급여<span class="check">✓</span></label></div>
@@ -1111,11 +1209,11 @@
     <!-- 과정을 추가하려면 <div class="course"> 한 줄을 복사해서 id(a1, a2…), value, 이름만 바꿔 주세요 -->
     <section class="card">
       <h3 class="q-title"><span class="num">6</span><span class="extra-tag">추가</span>듣고 싶은 AI·디지털 도구 연수를 담아 주세요</h3>
-      <p class="q-help"><b class="limit">최대 2개까지</b> 선택 가능 · 관심 있는 과정이 없으면 그냥 다음으로 넘어가세요<br>👆 과정에 마우스를 올리면(휴대폰은 누르면) 사용 도구와 배우는 내용이 보여요<br>🔒 모든 과정에서 개인정보·보안 수칙(민감 정보 입력 금지, 결과 직접 확인)을 함께 다뤄요</p>
+      <p class="q-help"><b class="limit">최대 2개까지</b> 선택 가능 · 관심 있는 과정이 없으면 그냥 다음으로 넘어가세요<br>👆 과정에 마우스를 올리면(휴대폰은 누르면) 사용 도구와 배우는 내용이 보여요<br>↩️ 고른 과정을 <b>한 번 더 누르면 선택이 취소</b>돼요</p>
       <!-- 🌱 기초 과정 – 카드 한 줄을 복사해서 id(a번호), value, 이름, 설명만 바꾸면 과정을 추가할 수 있어요 -->
       <h4 class="level-title"><span class="level basic">기초</span> 처음 시작하는 분께 추천</h4>
       <div class="course-grid ai-basic">
-        <div class="course ai"><input type="checkbox" id="a1" name="aiCourse" value="[기초] 생성형 AI 첫걸음" data-desc="챗GPT·제미나이 · 질문(프롬프트) 잘 쓰는 법, 개인정보·보안 수칙"><label for="a1"><span class="icon">🤖</span>생성형 AI 첫걸음<span class="check">✓</span></label></div>
+        <div class="course ai"><input type="checkbox" id="a1" name="aiCourse" value="[기초] 생성형 AI 첫걸음" data-desc="챗GPT·제미나이 · 질문(프롬프트) 잘 쓰는 법, 업무에 바로 써 보기"><label for="a1"><span class="icon">🤖</span>생성형 AI 첫걸음<span class="check">✓</span></label></div>
         <div class="course ai"><input type="checkbox" id="a2" name="aiCourse" value="[기초] AI로 공문·보고서 초안 쓰기" data-desc="챗GPT·제미나이 + 한글(HWP) · 공문 초안, 보고서 틀 잡고 다듬기"><label for="a2"><span class="icon">📝</span>AI로 공문·보고서 쓰기<span class="check">✓</span></label></div>
         <div class="course ai"><input type="checkbox" id="a3" name="aiCourse" value="[기초] AI로 회의록·문서 요약" data-desc="클로바노트·노트북LM · 회의 녹음→회의록, 긴 지침·매뉴얼 요약"><label for="a3"><span class="icon">🎙️</span>AI로 회의록 요약<span class="check">✓</span></label></div>
         <div class="course ai"><input type="checkbox" id="a4" name="aiCourse" value="[기초] 캔바로 홍보물 만들기" data-desc="캔바·미리캔버스 · 안내문, 카드뉴스, 포스터 디자인"><label for="a4"><span class="icon">🎨</span>캔바로 홍보물 만들기<span class="check">✓</span></label></div>
@@ -1357,21 +1455,45 @@
   };
 
   /* ---------- 진행 방식: 실습·사례 토론을 고르면 입력칸 보이기 ---------- */
+  /* 위쪽 작은 장바구니: 물건을 크게 키워서 바구니 가운데로 모으기 (꽉 찬 느낌) */
+  (function enlargeProgItems() {
+    const NS = 'http://www.w3.org/2000/svg', SCALE = 1.55;
+    // 크기를 재려면 잠깐 보이게 해야 해요 (화면에는 안 보이게)
+    const lab = document.getElementById('pageLabel'), oldD = lab.style.display, oldV = lab.style.visibility;
+    lab.style.visibility = 'hidden'; lab.style.display = '';
+    document.querySelectorAll('.prog-basket .pi').forEach(pi => {
+      const g = document.createElementNS(NS, 'g');
+      while (pi.firstChild) g.appendChild(pi.firstChild);
+      pi.appendChild(g);
+      const b = g.getBBox();
+      if (!b.width) return;
+      const cx = b.x + b.width / 2, by = b.y + b.height;          // 물건 아래쪽 가운데를 기준으로
+      // 담기는 순서대로 쌓을 자리 [가로, 바닥 높이]: 아래줄 → 가운데 → 맨 위 (점점 수북하게)
+      const spot = [[165, 214], [258, 214], [212, 222], [128, 190], [292, 186], [190, 158], [240, 140]][+pi.dataset.o] || [cx, by];
+      const nx = spot[0], ny = spot[1];
+      g.setAttribute('transform', `translate(${nx} ${ny}) scale(${SCALE}) translate(${-cx} ${-by})`);
+    });
+    lab.style.display = oldD; lab.style.visibility = oldV;
+  })();
+
   /* ---------- 진행할수록 위쪽 작은 장바구니가 채워짐 ---------- */
   let progShown = 0;
   function fillProgress(k) {
     const pb = document.querySelector('.prog-basket');
-    const items = pb.querySelectorAll('.pi');
-    k = Math.max(0, Math.min(items.length, k));
+    const STEPS = 7;   // 질문 단계 수
+    const items = [...pb.querySelectorAll('.pi')].sort((x, y) => x.dataset.o - y.dataset.o);
+    k = Math.max(0, Math.min(STEPS, k));
+    const showN = Math.min(k, items.length);   // 단계마다 물건 1개씩
     const added = k - progShown;
+    const prevN = Math.min(progShown, items.length);
     items.forEach((it, i) => {
-      const on = i < k;
-      if (on && !it.classList.contains('on')) it.style.transitionDelay = (0.35 + (i - progShown) * 0.18) + 's';
+      const on = i < showN;
+      if (on && !it.classList.contains('on')) it.style.transitionDelay = (0.35 + (i - prevN) * 0.14) + 's';
       else it.style.transitionDelay = '0s';
       it.classList.toggle('on', on);
     });
     const num = pb.querySelector('.prog-n');
-    num.textContent = k + '/' + items.length;
+    num.textContent = k + '/' + STEPS;
     if (added > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       // 물건이 떨어질 때마다: 바구니 통통 + 노란 반짝이 + 작은 "+1"
       for (let j = 0; j < added; j++) {
@@ -1530,6 +1652,10 @@
     if (e.target.tagName === 'SELECT') { drawEtcInfo(+blk.dataset.i); return; }
     if (e.target.type !== 'radio') return;
     const box = blk.querySelector('.time-info');
+    if (!e.target.checked) {   // 다시 눌러 선택 취소
+      box.classList.remove('show'); blk.querySelector('.time-etc').classList.remove('show');
+      blk.querySelector('.etc-info').classList.remove('show'); return;
+    }
     const etc = e.target.value === '기타';
     blk.querySelector('.time-etc').classList.toggle('show', etc);
     if (etc) { box.classList.remove('show'); return; }
@@ -1573,6 +1699,22 @@
   /* =========================================================
      장바구니 담기 (연수 과정 화면, AI·디지털 화면에서 함께 사용)
      ========================================================= */
+  /* ---------- 고른 것을 한 번 더 누르면 선택 취소 (동그라미 선택칸도) ---------- */
+  // 과정 칸(체크박스)은 원래 다시 누르면 취소돼요. 아래는 하나만 고르는 칸에도 똑같이 적용.
+  const TOGGLE_RADIOS = ['grade', 'place1', 'scale1', 'time1', 'aiRun'];
+  document.addEventListener('pointerdown', e => {
+    const lab = e.target.closest('label');
+    const r = lab && lab.querySelector('input[type="radio"]');
+    if (r && TOGGLE_RADIOS.includes(r.name)) r.dataset.was = r.checked ? '1' : '';
+  }, true);
+  document.addEventListener('click', e => {
+    const r = e.target.closest('input[type="radio"]');
+    if (!r || !TOGGLE_RADIOS.includes(r.name) || r.dataset.was !== '1') return;
+    r.dataset.was = '';
+    r.checked = false;
+    r.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+
   /* ---------- 최대 개수 초과: 누른 칸 바로 위에 빨간 안내 말풍선 ---------- */
   function limitPop(courseEl) {
     document.querySelectorAll('.limit-pop').forEach(x => x.remove());
