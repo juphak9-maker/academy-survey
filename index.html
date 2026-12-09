@@ -774,6 +774,8 @@
   @media (prefers-reduced-motion: reduce) {
     .done-basket .fi, .done.show .done-basket .fi, .prog-basket .pi { animation: none !important; opacity: 1; transition: none; }
   }
+  /* 마우스 포인터를 작은 장바구니로 (진행할수록 채워짐) */
+  html.basket-cursor, html.basket-cursor body, html.basket-cursor *:not(input[type=text]):not(textarea) { cursor: var(--cur), auto !important; }
 </style>
 </head>
 <body>
@@ -1345,7 +1347,24 @@
     const pb = document.querySelector('.prog-basket');
     if (k > progShown) { pb.classList.remove('bump'); void pb.offsetWidth; pb.classList.add('bump'); }
     progShown = k;
+    setBasketCursor(k);
   }
+
+
+  /* ---------- 마우스 포인터 = 작은 장바구니 (위쪽 장바구니와 똑같이 채워짐) ---------- */
+  const fineMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function setBasketCursor(k) {
+    if (!fineMouse) return;
+    const src = document.querySelector('.prog-basket svg');
+    const items = [...src.querySelectorAll('.pi')].slice(0, k).map(g => g.innerHTML).join('');
+    const rest = [...src.children].filter(el => !el.classList.contains('pi')).map(el => el.outerHTML).join('');
+    // 흰 테두리를 깔아서 초록 칸 위에서도 잘 보이게
+    const outline = '<path d="M6 28 H58 L52 49 H12 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="38" viewBox="-2 0 68 54">${outline}${items}${rest}</svg>`;
+    document.documentElement.style.setProperty('--cur', `url("data:image/svg+xml,${encodeURIComponent(svg)}") 5 17`);
+    document.documentElement.classList.add('basket-cursor');
+  }
+  setBasketCursor(0);
 
   /* ---------- ④ 연수 방법: 담은 과정마다 따로 고르기 ---------- */
   const methodHTML = i => `
@@ -1880,6 +1899,7 @@
     document.getElementById('progress').classList.remove('show');
     document.getElementById('pageLabel').style.display = 'none'; // 제출 완료 화면에서는 숨김
     document.getElementById('doneMsg').classList.add('show');
+    setTimeout(() => setBasketCursor(7), 2200); // 제출 완료: 포인터 장바구니도 가득
     placeSideArrows();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
