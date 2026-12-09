@@ -740,7 +740,7 @@
   .side-arrow .lb { font-size: 32px; }
   /* 배경: 위쪽 시장 차양만 */
   body::after { content:""; position:absolute; left:0; right:0; top:0; height:70px; z-index:-1; pointer-events:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2270%22 viewBox=%220 0 120 70%22%3E %3Crect width=%2260%22 height=%2250%22 fill=%22%234f8a4b%22/%3E%3Crect x=%2260%22 width=%2260%22 height=%2250%22 fill=%22%23ffffff%22/%3E %3Cpath d=%22M0 50 A30 20 0 0 0 60 50 Z%22 fill=%22%234f8a4b%22/%3E%3Cpath d=%22M60 50 A30 20 0 0 0 120 50 Z%22 fill=%22%23ffffff%22/%3E %3C/svg%3E"); background-size:120px 70px; background-repeat:repeat-x; opacity:.55; }
+    background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2270%22 viewBox=%220 0 120 70%22 shape-rendering=%22geometricPrecision%22%3E %3Crect x=%22-1%22 y=%220%22 width=%2262%22 height=%2250%22 fill=%22%234f8a4b%22/%3E%3Crect x=%2260%22 y=%220%22 width=%2261%22 height=%2250%22 fill=%22%23a9d3a0%22/%3E %3Cpath d=%22M-1 49 H61 V50 A30 20 0 0 1 0 50 Z%22 fill=%22%234f8a4b%22/%3E%3Cpath d=%22M0 49 H60 V50 A30 20 0 0 1 0 50 Z%22 fill=%22%234f8a4b%22/%3E %3Cpath d=%22M60 49 H120 V50 A30 20 0 0 1 60 50 Z%22 fill=%22%23a9d3a0%22/%3E %3Crect x=%220%22 y=%220%22 width=%22120%22 height=%226%22 fill=%22%233f7d3a%22/%3E %3C/svg%3E"); background-size:120px 70px; background-repeat:repeat-x; opacity:.9; }
   .wrap { padding-top: 96px; }
   @media (max-width:520px) { body::after { height:46px; background-size:80px 46px; } .wrap { padding-top:64px; } }
   /* 위쪽 이름표 안 작은 장바구니: 단계를 지날수록 채워짐 */
@@ -767,15 +767,13 @@
 
   /* 제출 완료: 빈 장바구니에 물건이 하나씩 떨어져 가득 참 */
   .done-basket .fi { opacity: 0; }
-  .done.show .done-basket .fi { animation: fiDrop .6s cubic-bezier(.3,1.4,.5,1) both; animation-delay: calc(.55s + var(--i) * .13s); }
+  .done.show .done-basket .fi { animation: fiDrop .45s cubic-bezier(.3,1.4,.5,1) both; animation-delay: calc(.15s + var(--i) * .06s); }
   @keyframes fiDrop { from { transform: translateY(-150px); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
-  .done.show .done-basket { animation: basketIn .7s cubic-bezier(.3,1.4,.5,1), cartBounce .5s ease 2.2s; }
-  .done.show h2, .done.show .done-text, .done.show p { animation: pop .5s ease 2.3s both; }
+  .done.show .done-basket { animation: basketIn .7s cubic-bezier(.3,1.4,.5,1), cartBounce .45s ease .95s; }
+  .done.show h2, .done.show .done-text, .done.show p { animation: pop .4s ease .5s both; }
   @media (prefers-reduced-motion: reduce) {
     .done-basket .fi, .done.show .done-basket .fi, .prog-basket .pi { animation: none !important; opacity: 1; transition: none; }
   }
-  /* 마우스 포인터를 작은 장바구니로 (진행할수록 채워짐) */
-  html.basket-cursor, html.basket-cursor body, html.basket-cursor *:not(input[type=text]):not(textarea) { cursor: var(--cur), auto !important; }
   .time-block .options { margin-bottom: 4px; }
   .time-block .time-info { margin-top: 14px; }
   .time-pick { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -803,6 +801,34 @@
   }
   @media (max-width: 599px) { .course.jt .tip { left: 0; right: 0; } }
   @media (max-width: 520px) { .page-label { font-size: 12px; letter-spacing: 0; padding: 4px 14px; white-space: nowrap; gap: 4px; } }
+  /* 위쪽 장바구니 채우기: 더 크고 눈에 띄게 */
+  .prog-basket { margin: -26px 2px -10px -10px; }
+  .prog-basket svg { width: 66px; height: 54px; }
+  .prog-basket .pi { transform: translateY(-70px) rotate(-25deg) scale(.6); transition: opacity .2s, transform .6s cubic-bezier(.25,1.7,.45,1); }
+  .prog-basket .pi.on { transform: none; }
+  .prog-basket.bump svg { animation: progBump .5s ease; transform-origin: 50% 90%; }
+  @keyframes progBump { 0%{transform:scale(1)} 30%{transform:scale(1.25,.8)} 60%{transform:scale(.92,1.15) translateY(-6px)} 100%{transform:scale(1)} }
+  .prog-basket .prog-n { font-size: 15px; color: #fff; background: var(--green); border-radius: 999px; padding: 1px 9px; margin-bottom: 6px; font-weight: 700; }
+  .prog-basket .prog-n.pop { animation: pop .4s cubic-bezier(.3,1.6,.5,1); }
+  .prog-plus { position: absolute; left: 30px; top: -6px; font-weight: 700; font-size: 18px; color: #e8742e; pointer-events: none;
+    animation: plusUp .9s ease-out forwards; }
+  @keyframes plusUp { from { transform: translateY(0) scale(.6); opacity: 0; } 25% { transform: translateY(-10px) scale(1.15); opacity: 1; } to { transform: translateY(-34px); opacity: 0; } }
+  @media (min-width: 1100px) {
+    .prog-basket { margin: -34px 4px -14px -14px; }
+    .prog-basket svg { width: 88px; height: 72px; }
+    .prog-basket .prog-n { font-size: 18px; padding: 2px 11px; }
+    .prog-plus { left: 40px; font-size: 22px; }
+  }
+  @media (max-width: 520px) {
+    .prog-basket { margin: -16px 0 -6px -6px; }
+    .prog-basket svg { width: 44px; height: 36px; }
+    .prog-basket .prog-n { font-size: 11px; padding: 0 6px; margin-bottom: 3px; }
+  }
+  .send-fail { display: none; margin-top: 18px; padding: 12px 16px; border-radius: 14px; background: #fff4f2; color: var(--tomato); font-size: 17px; }
+  .send-fail.show { display: block; }
+  .send-fail button { margin-left: 8px; font: inherit; border: 2px solid var(--tomato); background: #fff; color: var(--tomato); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+  .done .send-fail, .done .send-fail * { font-family: 'NotoKR', sans-serif; font-size: 18px; }
+  @media (min-width: 1100px) { .done .send-fail, .done .send-fail * { font-size: 22px; } }
 </style>
 </head>
 <body>
@@ -1318,6 +1344,7 @@
 </svg>
     <h2>제출 완료!</h2>
     <p>소중한 의견 감사합니다.<br>더 알찬 직무아카데미로 찾아뵙겠습니다.</p>
+    <div class="send-fail" id="sendFail">⚠️ 인터넷 연결 문제로 응답이 전송되지 않았어요. <button type="button">다시 보내기</button></div>
   </section>
 
   <!-- 맨 아래 로고 -->
@@ -1358,35 +1385,32 @@
   /* ---------- 진행할수록 위쪽 작은 장바구니가 채워짐 ---------- */
   let progShown = 0;
   function fillProgress(k) {
-    const items = document.querySelectorAll('.prog-basket .pi');
+    const pb = document.querySelector('.prog-basket');
+    const items = pb.querySelectorAll('.pi');
     k = Math.max(0, Math.min(items.length, k));
+    const added = k - progShown;
     items.forEach((it, i) => {
       const on = i < k;
-      if (on && !it.classList.contains('on')) it.style.transitionDelay = (i - progShown) * 0.12 + 's';
+      if (on && !it.classList.contains('on')) it.style.transitionDelay = (0.35 + (i - progShown) * 0.18) + 's';
+      else it.style.transitionDelay = '0s';
       it.classList.toggle('on', on);
     });
-    document.querySelector('.prog-basket .prog-n').textContent = k + '/' + items.length;
-    const pb = document.querySelector('.prog-basket');
-    if (k > progShown) { pb.classList.remove('bump'); void pb.offsetWidth; pb.classList.add('bump'); }
+    const num = pb.querySelector('.prog-n');
+    num.textContent = k + '/' + items.length;
+    if (added > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // 물건이 떨어질 때마다: 바구니 통통 + 노란 반짝이
+      for (let j = 0; j < added; j++) {
+        setTimeout(() => {
+          pb.classList.remove('bump'); void pb.offsetWidth; pb.classList.add('bump');
+          sparkle(pb.querySelector('svg'));
+          num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop');
+        }, 350 + j * 180 + 380);
+      }
+    }
     progShown = k;
-    setBasketCursor(k);
   }
 
 
-  /* ---------- 마우스 포인터 = 작은 장바구니 (위쪽 장바구니와 똑같이 채워짐) ---------- */
-  const fineMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  function setBasketCursor(k) {
-    if (!fineMouse) return;
-    const src = document.querySelector('.prog-basket svg');
-    const items = [...src.querySelectorAll('.pi')].slice(0, k).map(g => g.innerHTML).join('');
-    const rest = [...src.children].filter(el => !el.classList.contains('pi')).map(el => el.outerHTML).join('');
-    // 흰 테두리를 깔아서 초록 칸 위에서도 잘 보이게
-    const outline = '<path d="M6 28 H58 L52 49 H12 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>';
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="38" viewBox="-2 0 68 54">${outline}${items}${rest}</svg>`;
-    document.documentElement.style.setProperty('--cur', `url("data:image/svg+xml,${encodeURIComponent(svg)}") 5 17`);
-    document.documentElement.classList.add('basket-cursor');
-  }
-  setBasketCursor(0);
 
   /* ---------- ④ 연수 방법: 담은 과정마다 따로 고르기 ---------- */
   const methodHTML = i => `
@@ -1994,6 +2018,27 @@
   const joinList = arr => arr.filter(Boolean).join(', ');
   const joinDetails = obj => Object.entries(obj).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(' / ');
 
+  /* ---------- 응답 보내기 (뒤에서 보내고, 실패하면 완료 화면에 '다시 보내기' 표시) ---------- */
+  function sendAnswer(answer) {
+    if (!SCRIPT_URL) {
+      // 시험용: 주소를 넣기 전에는 이 브라우저에만 저장
+      const list = JSON.parse(localStorage.getItem('academySurvey') || '[]');
+      list.push({ 제출시각: new Date().toLocaleString('ko-KR'), ...answer });
+      localStorage.setItem('academySurvey', JSON.stringify(list));
+      return;
+    }
+    const box = document.getElementById('sendFail');
+    box.classList.remove('show');
+    fetch(SCRIPT_URL, {
+      method: 'POST', mode: 'no-cors', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(answer)
+    }).catch(() => {
+      box.classList.add('show');
+      box.querySelector('button').onclick = () => sendAnswer(answer);
+    });
+  }
+
   document.getElementById('surveyForm').addEventListener('submit', async function (e) {
     e.preventDefault();
     const form = this;
@@ -2032,33 +2077,15 @@
     };
 
     const btn = form.querySelector('button[type="submit"]');
-    const btnText = btn.innerHTML;
-    btn.disabled = true; btn.innerHTML = '⏳ 보내는 중…'; // 두 번 눌러도 한 번만 보내지게
+    btn.disabled = true; // 두 번 눌러도 한 번만 보내지게
 
-    try {
-      if (SCRIPT_URL) {
-        await fetch(SCRIPT_URL, {
-          method: 'POST', mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(answer)
-        });
-      } else {
-        // 시험용: 주소를 넣기 전에는 이 브라우저에만 저장
-        const list = JSON.parse(localStorage.getItem('academySurvey') || '[]');
-        list.push({ 제출시각: new Date().toLocaleString('ko-KR'), ...answer });
-        localStorage.setItem('academySurvey', JSON.stringify(list));
-      }
-    } catch (err) {
-      btn.disabled = false; btn.innerHTML = btnText;
-      steps[current].querySelector('.warn').textContent = '제출하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';
-      return;
-    }
+    // 기다리지 않고 바로 완료 화면으로 넘어가고, 응답은 뒤에서 보냄 (창을 닫아도 끝까지 전송)
+    sendAnswer(answer);
 
     form.style.display = 'none';
     document.getElementById('progress').classList.remove('show');
     document.getElementById('pageLabel').style.display = 'none'; // 제출 완료 화면에서는 숨김
     document.getElementById('doneMsg').classList.add('show');
-    setTimeout(() => setBasketCursor(7), 2200); // 제출 완료: 포인터 장바구니도 가득
     placeSideArrows();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
