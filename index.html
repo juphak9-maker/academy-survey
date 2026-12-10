@@ -976,6 +976,49 @@
     .t-short { display: inline; }
     .q-title { white-space: nowrap; font-size: 22px; line-height: 1.4; }
   }
+  /* ===== 오른쪽 아래 떠 있는 장바구니 (쇼핑몰처럼) ===== */
+  .float-cart { position: fixed; right: 22px; bottom: 22px; z-index: 70; display: none; flex-direction: column; align-items: flex-end; gap: 10px;
+    background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; width: auto !important; min-height: 0 !important; }
+  .float-cart.on { display: flex; }
+  .fc-btn { position: relative; width: 78px; height: 78px; border-radius: 50%; border: 3px solid var(--green); background: #fff; cursor: pointer;
+    box-shadow: 0 8px 22px rgba(47,107,58,.28); display: grid; place-items: center; padding: 0; transition: transform .15s; }
+  .fc-btn:hover { transform: translateY(-2px); }
+  .fc-btn .cart-icon { font-size: 40px; margin: 0; }
+  .fc-btn .cart-count { top: -6px; right: -6px; bottom: auto; }
+  .float-cart.has .fc-btn { background: #f3f9f0; }
+  .float-cart.shake .fc-btn { animation: needShake .45s ease; }
+  .fc-panel { width: 300px; max-width: calc(100vw - 32px); background: #fff; border: 2px solid var(--green); border-radius: 18px;
+    box-shadow: 0 14px 34px rgba(30,60,30,.22); padding: 14px 16px; font-family: 'NotoKR', sans-serif;
+    opacity: 0; transform: translateY(12px) scale(.96); transform-origin: 100% 100%; pointer-events: none; transition: opacity .2s, transform .2s; }
+  .float-cart { pointer-events: none; }
+  .fc-btn { pointer-events: auto; }
+  .float-cart.open .fc-panel { opacity: 1; transform: none; }
+  .float-cart.open.pinned .fc-panel { pointer-events: auto; }
+  .fc-head { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--green-dark); font-size: 17px; }
+  .fc-head .fc-n { margin-left: auto; background: var(--green); color: #fff; border-radius: 999px; padding: 1px 10px; font-size: 14px; }
+  .fc-close { border: none; background: none; font-size: 22px; line-height: 1; color: #8a978a; cursor: pointer; padding: 0 2px; }
+  .fc-toast { display: none; margin: 10px 0 4px; padding: 9px 12px; border-radius: 12px; background: #eaf5e6; color: var(--green-dark); font-size: 15px; line-height: 1.45; }
+  .fc-toast.show { display: block; animation: pop .35s cubic-bezier(.3,1.6,.5,1); }
+  .float-cart .cart-items { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; font-size: 15px; }
+  .float-cart .cart-items .empty { color: var(--muted); font-size: 14px; }
+  .fc-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid #d8e8d3; border-radius: 12px; background: #fbfdfa; }
+  .fc-ic { font-size: 20px; }
+  .fc-name { flex: 1; min-width: 0; word-break: keep-all; }
+  .fc-x { border: none; background: #eef2ec; color: #667; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 16px; line-height: 1; }
+  .fc-x:hover { background: #fde3df; color: var(--tomato); }
+  .float-cart .cart-msg { display: none; margin-top: 8px; color: var(--tomato); font-weight: 700; font-size: 14px; position: static; transform: none; opacity: 1; }
+  .float-cart .cart-msg.show { display: block; }
+  @media (min-width: 1100px) {
+    .float-cart { right: 30px; bottom: 30px; }
+    .fc-btn { width: 92px; height: 92px; } .fc-btn .cart-icon { font-size: 48px; }
+    .fc-panel { width: 340px; } .fc-head { font-size: 19px; } .float-cart .cart-items, .fc-toast { font-size: 17px; }
+  }
+  @media (max-width: 520px) {
+    .float-cart { right: 12px; bottom: 12px; }
+    .fc-btn { width: 64px; height: 64px; } .fc-btn .cart-icon { font-size: 34px; }
+    body { padding-bottom: 70px; }
+    .fc-panel { width: 260px; padding: 12px 14px; } .fc-head { font-size: 16px; } .float-cart .cart-items, .fc-toast { font-size: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -1836,6 +1879,39 @@
     const boxes = document.querySelectorAll(`input[name="${inputName}"]`);
     const card = boxes[0].closest('.card');
     const cart = card.querySelector('.cart');
+    // 쇼핑몰처럼 오른쪽 아래에 떠 있는 장바구니로 옮기기
+    const stepIdx = [...document.querySelectorAll('.step')].indexOf(card.closest('.step'));
+    const icon0 = cart.querySelector('.cart-icon');
+    cart.innerHTML = `
+      <div class="fc-panel" role="dialog" aria-label="장바구니">
+        <div class="fc-head">🧺 장바구니 <b class="fc-n">0/${MAX_COURSE}</b><button type="button" class="fc-close" aria-label="닫기">×</button></div>
+        <div class="fc-toast"></div>
+        <div class="cart-items"><span class="empty">아직 담은 과정이 없어요</span></div>
+        <div class="cart-msg"></div>
+      </div>
+      <button type="button" class="fc-btn" aria-label="장바구니 열기"></button>`;
+    cart.querySelector('.fc-btn').appendChild(icon0);
+    cart.classList.add('float-cart');
+    cart.dataset.step = stepIdx;
+    document.body.appendChild(cart);
+    let closeTimer;
+    const openCart = (ms) => {
+      if (cart.classList.contains('pinned')) return;   // 직접 열어 둔 상태면 그대로
+      cart.classList.add('open'); clearTimeout(closeTimer);
+      if (ms) closeTimer = setTimeout(() => cart.classList.remove('open'), ms);
+    };
+    // 담을 때 잠깐 뜨는 팝업은 아래 칸 클릭을 막지 않음 / 장바구니 버튼으로 연 경우에만 × 로 빼기 가능
+    cart.querySelector('.fc-btn').addEventListener('click', () => {
+      if (cart.classList.contains('open') && cart.classList.contains('pinned')) { cart.classList.remove('open', 'pinned'); return; }
+      clearTimeout(closeTimer); cart.classList.add('open', 'pinned');
+    });
+    cart.querySelector('.fc-close').addEventListener('click', () => cart.classList.remove('open', 'pinned'));
+    // 장바구니 안에서 × 누르면 빼기
+    cart.querySelector('.cart-items').addEventListener('click', e => {
+      const x = e.target.closest('.fc-x'); if (!x) return;
+      const b = [...boxes].find(c => c.value === x.dataset.v);
+      if (b) { b.checked = false; b.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
     const detailBoxes = [...card.querySelectorAll('.detail-box')];
     const descOf = {}; boxes.forEach(b => { if (b.dataset.desc) descOf[b.value] = b.dataset.desc; }); // 과정 설명(도구·작업)
     const checkedValues = () => [...boxes].filter(c => c.checked).map(c => c.value);
@@ -1898,9 +1974,17 @@
       const icons = [...boxes].filter(c => c.checked).map(c => c.nextElementSibling.querySelector('.icon')?.textContent || '📦');
       const old = [...holder.children].map(x => x.textContent);
       holder.innerHTML = icons.map((ic, i) => `<span class="cb-it s${i}${old.includes(ic) ? '' : ' new'}">${ic}</span>`).join('');
+      const iconOf = v => [...boxes].find(c => c.value === v)?.nextElementSibling.querySelector('.icon')?.textContent || '📦';
       cart.querySelector('.cart-items').innerHTML = checked.length
-        ? checked.map(n => `<span class="tag">${n}</span>`).join('')
+        ? checked.map(n => `<div class="fc-item"><span class="fc-ic">${iconOf(n)}</span><span class="fc-name">${n.replace(/^\[(기초|심화)\]\s*/, '')}</span><button type="button" class="fc-x" data-v="${n}" aria-label="빼기">×</button></div>`).join('')
         : '<span class="empty">아직 담은 과정이 없어요</span>';
+      cart.querySelector('.fc-n').textContent = checked.length + '/' + MAX_COURSE;
+      cart.classList.toggle('has', checked.length > 0);
+    }
+    function toast(html) {
+      const t = cart.querySelector('.fc-toast');
+      t.innerHTML = html; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+      openCart(2600);
     }
     function cartEffect(name) {
       cart.classList.remove('bounce', 'shake'); void cart.offsetWidth; // 효과 다시 시작
@@ -1916,7 +2000,8 @@
         const m = cart.querySelector('.cart-msg');
         m.textContent = `최대 ${MAX_COURSE}개까지 담을 수 있어요!`;
         m.classList.add('show');
-        clearTimeout(m.timer); m.timer = setTimeout(() => m.classList.remove('show'), 1800);
+        clearTimeout(m.timer); m.timer = setTimeout(() => m.classList.remove('show'), 2400);
+        openCart(2600);
         limitPop(c.closest('.course'));   // 누른 칸 바로 위에도 안내
       }
     }));
@@ -1924,13 +2009,14 @@
     // 담기 / 빼기
     boxes.forEach(box => box.addEventListener('change', () => {
       drawDetails();
-      if (!box.checked) { updateCart(); cartEffect('shake'); return; } // 빼면 흔들기
+      const shortName = box.value.replace(/^\[(기초|심화)\]\s*/, '');
+      if (!box.checked) { updateCart(); cartEffect('shake'); toast(`↩️ <b>${shortName}</b> 을(를) 뺐어요`); return; } // 빼면 흔들기
       const icon = box.nextElementSibling.querySelector('.icon');
       const target = cart.querySelector('.cart-icon');
       const a = icon.getBoundingClientRect(), b = target.getBoundingClientRect();
       // 장바구니가 화면 밖(휴대폰에서 목록 아래)에 있으면 날아가는 연출 없이 바로 담기
       const cartOnScreen = b.top < innerHeight && b.bottom > 0;
-      if (reduceMotion || !icon.animate || !cartOnScreen) { updateCart(); cartEffect('bounce'); return; }
+      if (reduceMotion || !icon.animate || !cartOnScreen) { updateCart(); cartEffect('bounce'); toast(`✅ 장바구니에 담았어요!<br><b>${shortName}</b>`); return; }
 
       const flyer = document.createElement('span');
       flyer.className = 'flyer'; flyer.textContent = icon.textContent;
@@ -1946,6 +2032,7 @@
         { transform: `translate(${dx}px, ${dy}px) scale(.4) rotate(360deg)`, opacity: .9 }
       ], { duration: 750, easing: 'cubic-bezier(.45,0,.55,1)' }).onfinish = () => {
         flyer.remove(); updateCart(); cartEffect('bounce'); sparkle(target);
+        toast(`✅ 장바구니에 담았어요!<br><b>${shortName}</b>`);
       };
     }));
 
@@ -2146,6 +2233,7 @@
     if (n === 4) drawMethods();
     if (n === 5) drawTimes();
     fillProgress(n - 1);
+    document.querySelectorAll('.float-cart').forEach(c => { c.classList.toggle('on', +c.dataset.step === n); if (+c.dataset.step !== n) c.classList.remove('open', 'pinned'); });
     requestAnimationFrame(() => typeof fitTitles === 'function' && fitTitles());
     steps.forEach((s, i) => s.classList.toggle('active', i === n));
     current = n;
