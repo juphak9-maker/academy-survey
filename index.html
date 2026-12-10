@@ -969,6 +969,13 @@
     .agree-row { grid-template-columns: 4.8em 1fr; gap: 8px; }
   }
   .nw { white-space: nowrap; }
+  /* 휴대폰: 질문 제목은 짧게, 한 줄로 */
+  .t-short { display: none; }
+  @media (max-width: 520px) {
+    .t-long { display: none; }
+    .t-short { display: inline; }
+    .q-title { white-space: nowrap; font-size: 22px; line-height: 1.4; }
+  }
 </style>
 </head>
 <body>
@@ -1103,7 +1110,7 @@
     <div class="step">
     <!-- ===================== 질문 1. 개인정보 동의 ===================== -->
     <section class="card">
-      <h3 class="q-title"><span class="num">1</span>개인정보 <span class="nw">수집·이용 동의</span> <span class="req">*</span></h3>
+      <h3 class="q-title"><span class="num">1</span>개인정보 수집·이용 동의 <span class="req">*</span></h3>
       <div class="agree-box">
         <!-- 실제 동의 문구로 바꿔 주세요 -->
         <div class="agree-row"><b>수집 항목</b><span>직급</span></div>
@@ -1126,7 +1133,7 @@
     <div class="step">
     <!-- ===================== 질문 2. 직급 ===================== -->
     <section class="card">
-      <h3 class="q-title"><span class="num">2</span>근무지와 직급을 선택해 주세요 <span class="req">*</span></h3>
+      <h3 class="q-title"><span class="num">2</span><span class="t-long">근무지와 직급을 선택해 주세요</span><span class="t-short">근무지·직급 선택</span> <span class="req">*</span></h3>
       <p class="q-help">근무지를 고르면 직급 선택이 나타나요</p>
 
       <!-- 2-1. 근무지 -->
@@ -1163,7 +1170,7 @@
     <!-- 과정을 추가하려면 <div class="course"> ... </div> 한 덩어리를 복사해서
          id, value, 이름만 바꿔 주세요. -->
     <section class="card">
-      <h3 class="q-title"><span class="num">3</span>듣고 싶은 <span id="courseKind">직무</span> 연수 과정을 담아 주세요 <span class="req">*</span></h3>
+      <h3 class="q-title"><span class="num">3</span><span class="t-long">듣고 싶은 <span id="courseKind">직무</span> 연수 과정을 담아 주세요</span><span class="t-short">듣고 싶은 연수 과정 담기</span> <span class="req">*</span></h3>
       <p class="q-help"><b class="limit">최대 2개까지</b> 선택 가능 · 선택하면 아래에 세부 내용을 적는 칸이 나타납니다<br>👆 과정에 마우스를 올리면(휴대폰은 누르면) 배우는 내용이 보여요<br>↩️ 고른 과정을 <b>한 번 더 누르면 선택이 취소</b>돼요</p>
       <!-- [학교] 직무 과정 -->
       <div class="course-grid" id="grid-school">
@@ -1248,7 +1255,7 @@
     <!-- ===================== 질문 6. AI·디지털 도구 과정 (학교·지원청 공통) ===================== -->
     <!-- 과정을 추가하려면 <div class="course"> 한 줄을 복사해서 id(a1, a2…), value, 이름만 바꿔 주세요 -->
     <section class="card">
-      <h3 class="q-title"><span class="num">6</span><span class="extra-tag">추가</span>듣고 싶은 AI·디지털 도구 연수를 담아 주세요</h3>
+      <h3 class="q-title"><span class="num">6</span><span class="extra-tag">추가</span><span class="t-long">듣고 싶은 AI·디지털 도구 연수를 담아 주세요</span><span class="t-short">AI·디지털 연수 담기</span></h3>
       <p class="q-help"><b class="limit">최대 2개까지</b> 선택 가능 · 관심 있는 과정이 없으면 그냥 다음으로 넘어가세요<br>👆 과정에 마우스를 올리면(휴대폰은 누르면) 사용 도구와 배우는 내용이 보여요<br>↩️ 고른 과정을 <b>한 번 더 누르면 선택이 취소</b>돼요</p>
       <!-- 🌱 기초 과정 – 카드 한 줄을 복사해서 id(a번호), value, 이름, 설명만 바꾸면 과정을 추가할 수 있어요 -->
       <h4 class="level-title"><span class="level basic">기초</span> 처음 시작하는 분께 추천</h4>
@@ -1310,7 +1317,7 @@
     <div class="step">
     <!-- ===================== 질문 7. 기타 의견 ===================== -->
     <section class="card">
-      <h3 class="q-title"><span class="num">7</span>그 밖에 듣고 싶은 연수나 바라는 점 <span class="opt-tag">선택 사항</span></h3>
+      <h3 class="q-title"><span class="num">7</span><span class="t-long">그 밖에 듣고 싶은 연수나 바라는 점</span><span class="t-short">기타 의견</span> <span class="opt-tag">선택 사항</span></h3>
       <p class="q-help">자유롭게 적어 주세요 · 비워 두셔도 제출할 수 있어요</p>
       <textarea class="write-field" name="etc" placeholder="예) 수의계약 사례 중심 실습 과정이 있으면 좋겠어요"></textarea>
       <div class="warn"></div>
@@ -1761,6 +1768,17 @@
     if (m) sp.innerHTML = `${m[1]}${m[2]}<small class="chip-sub">${m[3]}</small>`;   // 원래 띄어쓰기 그대로
   });
 
+  /* ---------- 휴대폰: 제목이 한 줄을 넘으면 글씨를 조금씩 줄여서 맞춤 ---------- */
+  function fitTitles() {
+    document.querySelectorAll('.q-title').forEach(t => {
+      t.style.fontSize = '';
+      if (!matchMedia('(max-width: 520px)').matches || !t.offsetParent) return;
+      let fs = parseFloat(getComputedStyle(t).fontSize);
+      while (t.scrollWidth > t.clientWidth + 1 && fs > 14) { fs -= 0.5; t.style.fontSize = fs + 'px'; }
+    });
+  }
+  window.addEventListener('resize', fitTitles);
+
   /* ---------- 최대 개수 초과: 누른 칸 바로 위에 빨간 안내 말풍선 ---------- */
   function limitPop(courseEl) {
     document.querySelectorAll('.limit-pop').forEach(x => x.remove());
@@ -2128,6 +2146,7 @@
     if (n === 4) drawMethods();
     if (n === 5) drawTimes();
     fillProgress(n - 1);
+    requestAnimationFrame(() => typeof fitTitles === 'function' && fitTitles());
     steps.forEach((s, i) => s.classList.toggle('active', i === n));
     current = n;
     reached = Math.max(reached, n);
